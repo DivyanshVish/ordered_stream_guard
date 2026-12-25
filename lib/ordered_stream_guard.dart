@@ -83,8 +83,9 @@ final class OrderedStreamGuard<K extends Object, T> {
       required this.sequenceOf,
       this.maxBufferedPerKey = 128,
       this.maxKeys = 256}) {
-    if (maxBufferedPerKey < 1 || maxKeys < 1)
+    if (maxBufferedPerKey < 1 || maxKeys < 1) {
       throw ArgumentError('Limits must be positive');
+    }
   }
 
   /// Returns the partition key. Its equality and hash code must be stable.
@@ -100,13 +101,15 @@ final class OrderedStreamGuard<K extends Object, T> {
   final int maxKeys;
   final _lanes = <K, _Lane<K, T>>{};
   static void _check(int n) {
-    if (n < 0 || n > 9007199254740990)
+    if (n < 0 || n > 9007199254740990) {
       throw RangeError.range(n, 0, 9007199254740990);
+    }
   }
 
   void _capacity(K k) {
-    if (!_lanes.containsKey(k) && _lanes.length >= maxKeys)
+    if (!_lanes.containsKey(k) && _lanes.length >= maxKeys) {
       throw StateError('Key capacity exhausted');
+    }
   }
 
   /// Replace the lane with an authoritative baseline, invalidating old requests.
@@ -132,8 +135,9 @@ final class OrderedStreamGuard<K extends Object, T> {
     _check(n);
     _capacity(key);
     final l = _lanes.putIfAbsent(key, () => _Lane(n - 1));
-    if (n == l.last || l.pending.containsKey(n))
+    if (n == l.last || l.pending.containsKey(n)) {
       return l.result(Decision.duplicate);
+    }
     if (n < l.last || n <= l.floor) return l.result(Decision.late);
     if (l.token == null && n == l.last + 1) {
       l.last = n;

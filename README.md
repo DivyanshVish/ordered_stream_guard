@@ -4,7 +4,7 @@ A pure Dart starter for contiguous, per-key delta streams. It keeps one missing 
 
 ## Run
 
-Open this folder in Claude Code and paste PROMPT.md. For local use run:
+From a clone of the repository:
 
 ~~~sh
 dart pub get
@@ -35,4 +35,4 @@ Use nonnegative integer sequences up to 9007199254740990. No wraparound, range e
 
 Never throttle, sample or conflate before add: every dropped delta is a gap. Throttle the published state instead.
 
-See doc/ for the product scope, contract, design and roadmap. Publication is disabled in this development build.
+See doc/ for the contract, design, adapter guide and benchmarks. This is a pre-release: the API may change before 1.0.
