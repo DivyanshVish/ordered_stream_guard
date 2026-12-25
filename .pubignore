@@ -1,0 +1,11 @@
+# Replaces .gitignore for publishing, so its entries are repeated here.
+.dart_tool/
+build/
+coverage/
+pubspec.lock
+
+# Internal project files
+/CLAUDE.md
+/PROMPT.md
+/doc/PRD.md
+/doc/tasks.md

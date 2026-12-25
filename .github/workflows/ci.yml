@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['3.6.0', stable] # 3.6.0 is the minimum in pubspec.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed lib test example benchmark
+      - run: dart analyze
+      - run: dart test -r expanded
+      - run: dart test -p node
+      - run: dart run example/main.dart
+      - run: dart run example/fake_feed.dart
+      - run: dart compile js example/fake_feed.dart -o build/fake_feed.js
