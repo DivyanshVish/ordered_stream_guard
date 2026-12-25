@@ -30,7 +30,7 @@ Run on macOS 27.3 arm64 with Dart 3.13.7 stable and with the minimum, Dart 3.6.0
 
 Not verified: real browsers, WebAssembly execution (the example only compiled), Flutter, iOS, Android and Windows. JavaScript support is therefore not advertised yet.
 
-Remaining risks: the protocol assumptions in doc/adapter.md are unconfirmed for any real server, and the two-feed trial required by the PRD before wider release has not been done.
+Remaining risks: the protocol assumptions in doc/adapter.md are unconfirmed for any real server, and the two-feed trial required by the PRD before wider release has not been done. The maintainer chose to release 0.1.0 without it.
 
 ## Deferred
 

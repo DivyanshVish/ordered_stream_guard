@@ -1,6 +1,6 @@
 name: ordered_stream_guard
 description: Detect per-key sequence gaps and reconcile bounded delta buffers against application snapshots.
-version: 0.1.0-dev.1
+version: 0.1.0
 repository: https://github.com/DivyanshVish/ordered_stream_guard
 environment:
   sdk: '>=3.6.0 <4.0.0'

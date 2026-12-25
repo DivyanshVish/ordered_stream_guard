@@ -35,4 +35,4 @@ Use nonnegative integer sequences up to 9007199254740990. No wraparound, range e
 
 Never throttle, sample or conflate before add: every dropped delta is a gap. Throttle the published state instead.
 
-See doc/ for the contract, design, adapter guide and benchmarks. This is a pre-release: the API may change before 1.0.
+See doc/ for the contract, design, adapter guide and benchmarks. The API may change before 1.0.

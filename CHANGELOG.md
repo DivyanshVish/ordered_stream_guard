@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-dev.1
+## 0.1.0
 
 - Add the synchronous per-key guard: gap detection, bounded buffering, snapshot reconciliation and recovery identities.
 - Document every public member. No behaviour or default changed during hardening.
