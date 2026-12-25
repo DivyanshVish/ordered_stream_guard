@@ -14,7 +14,7 @@
 - [x] 7. Add a fake per-key feed runner using controlled Completers. Demonstrate independent B progress while A waits. Test session reset, old completion, retry limit, cancellation and reducer failure. Verify no updates after disposal (R3–R5, R8).
 - [x] 8. Document the adapter and Cubit consumption. Explain why throttling must occur after reconciliation. Add public API comments and changelog.
 - [x] 9. Benchmark steady state, recovery and overflow separately with disclosed SDK, hardware, event size and warmups. Record actual results only.
-- [ ] 10. Run format, analyzer, tests and examples. Check Dart minimum and stable in CI and compile an example for web before promising web support. Confirm dependency constraints. Record unsupported platforms and remaining risks.
+- [x] 10. Run format, analyzer, tests and examples. Check Dart minimum and stable in CI and compile an example for web before promising web support. Confirm dependency constraints. Record unsupported platforms and remaining risks.
 
 ### Observed results, 2026-12-25
 
@@ -26,9 +26,9 @@ Run on macOS 27.3 arm64 with Dart 3.13.7 stable and with the minimum, Dart 3.6.0
 - Task 8: doc/adapter.md, API comments and CHANGELOG.md. The Cubit snippet passed analysis against bloc 9.2.2.
 - Task 9: doc/benchmarks.md.
 - Task 10, done locally on both SDKs: format, analyzer, 41 tests on the VM, the same 41 compiled to JavaScript on Node, and both examples. No runtime dependencies; `test` is the only dev dependency.
-- Task 10, still open: .github/workflows/ci.yml has never run, because this folder has no Git repository or remote. Check the task off after the first green run.
+- Task 10, CI: both jobs (Dart 3.6.0 and stable, Linux) passed on GitHub Actions for commit 95fcc1c.
 
-Not verified: real browsers, WebAssembly execution (the example only compiled), Flutter, iOS, Android, Windows and Linux. JavaScript support is therefore not advertised yet.
+Not verified: real browsers, WebAssembly execution (the example only compiled), Flutter, iOS, Android and Windows. JavaScript support is therefore not advertised yet.
 
 Remaining risks: the protocol assumptions in doc/adapter.md are unconfirmed for any real server, and the two-feed trial required by the PRD before wider release has not been done.
 
